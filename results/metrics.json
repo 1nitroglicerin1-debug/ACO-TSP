@@ -1,0 +1,689 @@
+{
+  "meta": {
+    "project": "aco-tsp-coursework",
+    "topic": "Исследование и программная реализация муравьиных алгоритмов для решения задачи коммивояжёра",
+    "generated_at": "2026-12-01 19:03:04",
+    "random_seed": 42,
+    "runs_per_algorithm": 5,
+    "total_elapsed_sec": 20.87,
+    "quick_mode": false
+  },
+  "system": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "numpy_version": "2.5.4",
+    "cpu_logical_cores": 6,
+    "cpu_physical_cores": 6,
+    "ram_total_gb": 31.92
+  },
+  "datasets": {
+    "eil51": {
+      "n": 51,
+      "optimum": 426,
+      "comment": "51-city problem (Christofides/Eilon)",
+      "source_file": "eil51.tsp",
+      "edge_weight_type": "EUC_2D",
+      "nearest_neighbor_length": 511.0
+    },
+    "berlin52": {
+      "n": 52,
+      "optimum": 7542,
+      "comment": "52 locations in Berlin (Groetschel)",
+      "source_file": "berlin52.tsp",
+      "edge_weight_type": "EUC_2D",
+      "nearest_neighbor_length": 8980.0
+    },
+    "eil76": {
+      "n": 76,
+      "optimum": 538,
+      "comment": "76-city problem (Christofides/Eilon)",
+      "source_file": "eil76.tsp",
+      "edge_weight_type": "EUC_2D",
+      "nearest_neighbor_length": 642.0
+    },
+    "kroA100": {
+      "n": 100,
+      "optimum": 21282,
+      "comment": "100-city problem A (Krolak/Felts/Nelson)",
+      "source_file": "kroA100.tsp",
+      "edge_weight_type": "EUC_2D",
+      "nearest_neighbor_length": 27807.0
+    }
+  },
+  "comparison": {
+    "eil51": {
+      "n": 51,
+      "optimum": 426,
+      "nn_baseline": 511.0,
+      "algorithms": {
+        "AS": {
+          "label": "Ant System",
+          "best": 452.0,
+          "worst": 467.0,
+          "mean": 461.2,
+          "std": 5.418486873657627,
+          "runs": 5,
+          "best_deviation_pct": 6.103286384976525,
+          "mean_deviation_pct": 8.26291079812207,
+          "mean_time_sec": 0.40761599999968895,
+          "std_time_sec": 0.009884952253186105,
+          "total_time_sec": 2.0380799999984447
+        },
+        "MMAS": {
+          "label": "Max-Min Ant System",
+          "best": 438.0,
+          "worst": 448.0,
+          "mean": 441.8,
+          "std": 3.8157568056677826,
+          "runs": 5,
+          "best_deviation_pct": 2.8169014084507005,
+          "mean_deviation_pct": 3.7089201877934297,
+          "mean_time_sec": 0.3920160199922975,
+          "std_time_sec": 0.002467726101479595,
+          "total_time_sec": 1.9600800999614876
+        },
+        "MMAS_2OPT": {
+          "label": "MMAS + 2-opt",
+          "best": 426.0,
+          "worst": 431.0,
+          "mean": 428.0,
+          "std": 1.6733200530681511,
+          "runs": 5,
+          "best_deviation_pct": 0.0,
+          "mean_deviation_pct": 0.46948356807512415,
+          "mean_time_sec": 0.4772423799964599,
+          "std_time_sec": 0.007198822318885119,
+          "total_time_sec": 2.3862118999822997
+        },
+        "MMAS_CL_2OPT": {
+          "label": "MMAS + CL + 2-opt",
+          "best": 426.0,
+          "worst": 431.0,
+          "mean": 427.8,
+          "std": 1.833030277982336,
+          "runs": 5,
+          "best_deviation_pct": 0.0,
+          "mean_deviation_pct": 0.42253521126760507,
+          "mean_time_sec": 0.5548016799963079,
+          "std_time_sec": 0.014591875698787974,
+          "total_time_sec": 2.7740083999815397
+        },
+        "NEAREST_NEIGHBOR": {
+          "label": "Жадный (Nearest Neighbor)",
+          "best": 511.0,
+          "worst": 511.0,
+          "mean": 511.0,
+          "std": 0.0,
+          "runs": 5,
+          "best_deviation_pct": 19.9530516431925,
+          "mean_deviation_pct": 19.9530516431925,
+          "mean_time_sec": 0.00017920000827871264,
+          "std_time_sec": 9.171468346499086e-06,
+          "total_time_sec": 0.0008960000413935632
+        },
+        "SIMULATED_ANNEALING": {
+          "label": "Имитация отжига",
+          "best": 432.0,
+          "worst": 437.0,
+          "mean": 434.2,
+          "std": 1.9390719429665315,
+          "runs": 5,
+          "best_deviation_pct": 1.4084507042253502,
+          "mean_deviation_pct": 1.9248826291079713,
+          "mean_time_sec": 0.3806764599925373,
+          "std_time_sec": 0.004109848048343825,
+          "total_time_sec": 1.9033822999626864
+        }
+      }
+    },
+    "berlin52": {
+      "n": 52,
+      "optimum": 7542,
+      "nn_baseline": 8980.0,
+      "algorithms": {
+        "AS": {
+          "label": "Ant System",
+          "best": 7662.0,
+          "worst": 7935.0,
+          "mean": 7787.2,
+          "std": 106.54839276122377,
+          "runs": 5,
+          "best_deviation_pct": 1.5910898965791676,
+          "mean_deviation_pct": 3.2511270220100696,
+          "mean_time_sec": 0.40663383999490177,
+          "std_time_sec": 0.0036396446287757294,
+          "total_time_sec": 2.033169199974509
+        },
+        "MMAS": {
+          "label": "Max-Min Ant System",
+          "best": 7830.0,
+          "worst": 8400.0,
+          "mean": 8044.2,
+          "std": 190.1540428179217,
+          "runs": 5,
+          "best_deviation_pct": 3.8186157517899666,
+          "mean_deviation_pct": 6.658711217183777,
+          "mean_time_sec": 0.4039005799975712,
+          "std_time_sec": 0.010772710342295636,
+          "total_time_sec": 2.019502899987856
+        },
+        "MMAS_2OPT": {
+          "label": "MMAS + 2-opt",
+          "best": 7542.0,
+          "worst": 7542.0,
+          "mean": 7542.0,
+          "std": 0.0,
+          "runs": 5,
+          "best_deviation_pct": 0.0,
+          "mean_deviation_pct": 0.0,
+          "mean_time_sec": 5.591807779995724,
+          "std_time_sec": 0.569023319952225,
+          "total_time_sec": 27.959038899978623
+        },
+        "MMAS_CL_2OPT": {
+          "label": "MMAS + CL + 2-opt",
+          "best": 7542.0,
+          "worst": 7542.0,
+          "mean": 7542.0,
+          "std": 0.0,
+          "runs": 5,
+          "best_deviation_pct": 0.0,
+          "mean_deviation_pct": 0.0,
+          "mean_time_sec": 8.36935084000579,
+          "std_time_sec": 0.5547862783003499,
+          "total_time_sec": 41.846754200028954
+        },
+        "NEAREST_NEIGHBOR": {
+          "label": "Жадный (Nearest Neighbor)",
+          "best": 8980.0,
+          "worst": 8980.0,
+          "mean": 8980.0,
+          "std": 0.0,
+          "runs": 5,
+          "best_deviation_pct": 19.066560594006887,
+          "mean_deviation_pct": 19.066560594006887,
+          "mean_time_sec": 0.00017202001181431114,
+          "std_time_sec": 1.0264183077124507e-05,
+          "total_time_sec": 0.0008601000590715557
+        },
+        "SIMULATED_ANNEALING": {
+          "label": "Имитация отжига",
+          "best": 7757.0,
+          "worst": 8050.0,
+          "mean": 7886.0,
+          "std": 103.10965037279489,
+          "runs": 5,
+          "best_deviation_pct": 2.85070273137098,
+          "mean_deviation_pct": 4.561124370193581,
+          "mean_time_sec": 0.42590193999931214,
+          "std_time_sec": 0.07793842286730575,
+          "total_time_sec": 2.129509699996561
+        }
+      }
+    },
+    "eil76": {
+      "n": 76,
+      "optimum": 538,
+      "nn_baseline": 642.0,
+      "algorithms": {
+        "AS": {
+          "label": "Ant System",
+          "best": 564.0,
+          "worst": 582.0,
+          "mean": 572.4,
+          "std": 5.9531504264548865,
+          "runs": 5,
+          "best_deviation_pct": 4.832713754646845,
+          "mean_deviation_pct": 6.394052044609655,
+          "mean_time_sec": 0.8759912999928929,
+          "std_time_sec": 0.005412106152189377,
+          "total_time_sec": 4.3799564999644645
+        },
+        "MMAS": {
+          "label": "Max-Min Ant System",
+          "best": 577.0,
+          "worst": 607.0,
+          "mean": 589.8,
+          "std": 11.373653766490344,
+          "runs": 5,
+          "best_deviation_pct": 7.249070631970267,
+          "mean_deviation_pct": 9.628252788104085,
+          "mean_time_sec": 0.8604541199922096,
+          "std_time_sec": 0.007535676976547593,
+          "total_time_sec": 4.302270599961048
+        },
+        "MMAS_2OPT": {
+          "label": "MMAS + 2-opt",
+          "best": 538.0,
+          "worst": 545.0,
+          "mean": 541.0,
+          "std": 2.6832815729997477,
+          "runs": 5,
+          "best_deviation_pct": 0.0,
+          "mean_deviation_pct": 0.5576208178438735,
+          "mean_time_sec": 1.0185735799954272,
+          "std_time_sec": 0.03850515394229347,
+          "total_time_sec": 5.092867899977136
+        },
+        "MMAS_CL_2OPT": {
+          "label": "MMAS + CL + 2-opt",
+          "best": 538.0,
+          "worst": 543.0,
+          "mean": 539.2,
+          "std": 1.9390719429665315,
+          "runs": 5,
+          "best_deviation_pct": 0.0,
+          "mean_deviation_pct": 0.22304832713755385,
+          "mean_time_sec": 0.9545271400013007,
+          "std_time_sec": 0.012405979550868538,
+          "total_time_sec": 4.772635700006504
+        },
+        "NEAREST_NEIGHBOR": {
+          "label": "Жадный (Nearest Neighbor)",
+          "best": 642.0,
+          "worst": 642.0,
+          "mean": 642.0,
+          "std": 0.0,
+          "runs": 5,
+          "best_deviation_pct": 19.330855018587357,
+          "mean_deviation_pct": 19.330855018587357,
+          "mean_time_sec": 0.00024899999261833726,
+          "std_time_sec": 1.0963028951211369e-05,
+          "total_time_sec": 0.0012449999630916864
+        },
+        "SIMULATED_ANNEALING": {
+          "label": "Имитация отжига",
+          "best": 545.0,
+          "worst": 555.0,
+          "mean": 549.8,
+          "std": 3.655133376499413,
+          "runs": 5,
+          "best_deviation_pct": 1.3011152416356975,
+          "mean_deviation_pct": 2.1933085501858685,
+          "mean_time_sec": 0.384939679998206,
+          "std_time_sec": 0.004224670307735424,
+          "total_time_sec": 1.9246983999910299
+        }
+      }
+    },
+    "kroA100": {
+      "n": 100,
+      "optimum": 21282,
+      "nn_baseline": 27807.0,
+      "algorithms": {
+        "AS": {
+          "label": "Ant System",
+          "best": 23078.0,
+          "worst": 23882.0,
+          "mean": 23467.8,
+          "std": 281.65042162226564,
+          "runs": 5,
+          "best_deviation_pct": 8.439056479654173,
+          "mean_deviation_pct": 10.270651254581331,
+          "mean_time_sec": 1.6649693800020031,
+          "std_time_sec": 0.014977496477429613,
+          "total_time_sec": 8.324846900010016
+        },
+        "MMAS": {
+          "label": "Max-Min Ant System",
+          "best": 22734.0,
+          "worst": 27807.0,
+          "mean": 26360.8,
+          "std": 1996.7383804594933,
+          "runs": 5,
+          "best_deviation_pct": 6.8226670425711955,
+          "mean_deviation_pct": 23.86429846818907,
+          "mean_time_sec": 1.6337676799972543,
+          "std_time_sec": 0.001647206186682925,
+          "total_time_sec": 8.16883839998627
+        },
+        "MMAS_2OPT": {
+          "label": "MMAS + 2-opt",
+          "best": 21282.0,
+          "worst": 21678.0,
+          "mean": 21413.4,
+          "std": 146.7427681352645,
+          "runs": 5,
+          "best_deviation_pct": 0.0,
+          "mean_deviation_pct": 0.617423174513676,
+          "mean_time_sec": 2.218264079996152,
+          "std_time_sec": 0.1512521912967696,
+          "total_time_sec": 11.09132039998076
+        },
+        "MMAS_CL_2OPT": {
+          "label": "MMAS + CL + 2-opt",
+          "best": 21282.0,
+          "worst": 21416.0,
+          "mean": 21332.6,
+          "std": 54.58791074954234,
+          "runs": 5,
+          "best_deviation_pct": 0.0,
+          "mean_deviation_pct": 0.23775960905929594,
+          "mean_time_sec": 1.8261127999983728,
+          "std_time_sec": 0.1913052775439949,
+          "total_time_sec": 9.130563999991864
+        },
+        "NEAREST_NEIGHBOR": {
+          "label": "Жадный (Nearest Neighbor)",
+          "best": 27807.0,
+          "worst": 27807.0,
+          "mean": 27807.0,
+          "std": 0.0,
+          "runs": 5,
+          "best_deviation_pct": 30.659712433041996,
+          "mean_deviation_pct": 30.659712433041996,
+          "mean_time_sec": 0.00033069999772123994,
+          "std_time_sec": 1.0004593785536387e-05,
+          "total_time_sec": 0.0016534999886061996
+        },
+        "SIMULATED_ANNEALING": {
+          "label": "Имитация отжига",
+          "best": 21765.0,
+          "worst": 22448.0,
+          "mean": 22099.2,
+          "std": 284.64743104409007,
+          "runs": 5,
+          "best_deviation_pct": 2.2695235410205905,
+          "mean_deviation_pct": 3.839864674372717,
+          "mean_time_sec": 0.40732463999884205,
+          "std_time_sec": 0.011197682373376126,
+          "total_time_sec": 2.03662319999421
+        }
+      }
+    }
+  },
+  "acceptance_berlin52": {
+    "checked": true,
+    "critical_method": "MMAS_2OPT",
+    "tolerance_pct": 3.0,
+    "optimum": 7542,
+    "per_method": {
+      "MMAS_2OPT": {
+        "best_length": 7542.0,
+        "limit": 7768.26,
+        "deviation_pct": 0.0,
+        "passed": true
+      },
+      "MMAS_CL_2OPT": {
+        "best_length": 7542.0,
+        "limit": 7768.26,
+        "deviation_pct": 0.0,
+        "passed": true
+      }
+    },
+    "passed": true
+  },
+  "sensitivity": {
+    "dataset": "berlin52",
+    "optimum": 7542,
+    "method": "MMAS",
+    "base_params": {
+      "alpha": 1.0,
+      "beta": 2.0,
+      "rho": 0.1,
+      "iterations": 100,
+      "k_candidates": 10
+    },
+    "params": {
+      "alpha": [
+        {
+          "value": 0.5,
+          "best": 8980.0,
+          "worst": 8980.0,
+          "mean": 8980.0,
+          "std": 0.0,
+          "runs": 5,
+          "best_deviation_pct": 19.066560594006887,
+          "mean_deviation_pct": 19.066560594006887,
+          "mean_time_sec": 0.40553185999160635
+        },
+        {
+          "value": 1.0,
+          "best": 7830.0,
+          "worst": 8400.0,
+          "mean": 8044.2,
+          "std": 190.1540428179217,
+          "runs": 5,
+          "best_deviation_pct": 3.8186157517899666,
+          "mean_deviation_pct": 6.658711217183777,
+          "mean_time_sec": 0.40857911999337376
+        },
+        {
+          "value": 2.0,
+          "best": 7892.0,
+          "worst": 8299.0,
+          "mean": 8165.4,
+          "std": 146.21025955793937,
+          "runs": 5,
+          "best_deviation_pct": 4.6406788650225295,
+          "mean_deviation_pct": 8.26571201272872,
+          "mean_time_sec": 0.3997140199993737
+        },
+        {
+          "value": 4.0,
+          "best": 8134.0,
+          "worst": 8436.0,
+          "mean": 8308.6,
+          "std": 106.21788926541517,
+          "runs": 5,
+          "best_deviation_pct": 7.849376823123833,
+          "mean_deviation_pct": 10.164412622646513,
+          "mean_time_sec": 0.4064602000056766
+        }
+      ],
+      "beta": [
+        {
+          "value": 1.0,
+          "best": 8980.0,
+          "worst": 8980.0,
+          "mean": 8980.0,
+          "std": 0.0,
+          "runs": 5,
+          "best_deviation_pct": 19.066560594006887,
+          "mean_deviation_pct": 19.066560594006887,
+          "mean_time_sec": 0.40597925999900325
+        },
+        {
+          "value": 2.0,
+          "best": 7830.0,
+          "worst": 8400.0,
+          "mean": 8044.2,
+          "std": 190.1540428179217,
+          "runs": 5,
+          "best_deviation_pct": 3.8186157517899666,
+          "mean_deviation_pct": 6.658711217183777,
+          "mean_time_sec": 0.40068990000290794
+        },
+        {
+          "value": 5.0,
+          "best": 7542.0,
+          "worst": 7760.0,
+          "mean": 7658.2,
+          "std": 95.95915797879846,
+          "runs": 5,
+          "best_deviation_pct": 0.0,
+          "mean_deviation_pct": 1.5407053831874906,
+          "mean_time_sec": 0.3957477999967523
+        }
+      ],
+      "rho": [
+        {
+          "value": 0.1,
+          "best": 7830.0,
+          "worst": 8400.0,
+          "mean": 8044.2,
+          "std": 190.1540428179217,
+          "runs": 5,
+          "best_deviation_pct": 3.8186157517899666,
+          "mean_deviation_pct": 6.658711217183777,
+          "mean_time_sec": 0.4059691800037399
+        },
+        {
+          "value": 0.3,
+          "best": 7909.0,
+          "worst": 8113.0,
+          "mean": 8009.0,
+          "std": 66.5161634491948,
+          "runs": 5,
+          "best_deviation_pct": 4.866083267037924,
+          "mean_deviation_pct": 6.191991514187212,
+          "mean_time_sec": 0.40345646000350827
+        },
+        {
+          "value": 0.5,
+          "best": 7709.0,
+          "worst": 7949.0,
+          "mean": 7814.2,
+          "std": 85.20657251644383,
+          "runs": 5,
+          "best_deviation_pct": 2.214266772739326,
+          "mean_deviation_pct": 3.609122248740393,
+          "mean_time_sec": 0.39940379999461584
+        },
+        {
+          "value": 0.8,
+          "best": 7799.0,
+          "worst": 8069.0,
+          "mean": 7951.2,
+          "std": 98.61521180832094,
+          "runs": 5,
+          "best_deviation_pct": 3.407584195173685,
+          "mean_deviation_pct": 5.425616547334933,
+          "mean_time_sec": 0.3965460399980657
+        }
+      ]
+    }
+  },
+  "scaling": {
+    "rows": [
+      {
+        "n": 20,
+        "iterations": 25,
+        "n_ants": 25,
+        "time_mmas_sec": 0.025076300002789747,
+        "time_mmas_std": 0.000784699298929929,
+        "time_mmas_cl_sec": 1.4792376666640241,
+        "time_mmas_cl_std": 0.07580723168224476,
+        "theoretical_bytes": 8020,
+        "buffer_bytes": 8020,
+        "tracemalloc_peak_bytes": 19780,
+        "time_per_n2_mmas": 6.269075000697437e-05,
+        "time_per_n2_mmas_cl": 0.00369809416666006,
+        "bytes_per_n2": 20.05
+      },
+      {
+        "n": 40,
+        "iterations": 25,
+        "n_ants": 25,
+        "time_mmas_sec": 0.05544826666785715,
+        "time_mmas_std": 0.0008421857057197355,
+        "time_mmas_cl_sec": 1.0235999999955918,
+        "time_mmas_cl_std": 0.3664246677806374,
+        "theoretical_bytes": 28840,
+        "buffer_bytes": 28840,
+        "tracemalloc_peak_bytes": 53016,
+        "time_per_n2_mmas": 3.465516666741072e-05,
+        "time_per_n2_mmas_cl": 0.0006397499999972448,
+        "bytes_per_n2": 18.025
+      },
+      {
+        "n": 60,
+        "iterations": 25,
+        "n_ants": 25,
+        "time_mmas_sec": 0.0903957333357539,
+        "time_mmas_std": 0.0005398254488796756,
+        "time_mmas_cl_sec": 0.19537670000378662,
+        "time_mmas_cl_std": 0.0072461935182834974,
+        "theoretical_bytes": 62460,
+        "buffer_bytes": 62460,
+        "tracemalloc_peak_bytes": 105996,
+        "time_per_n2_mmas": 2.5109925926598306e-05,
+        "time_per_n2_mmas_cl": 5.4271305556607397e-05,
+        "bytes_per_n2": 17.35
+      },
+      {
+        "n": 80,
+        "iterations": 25,
+        "n_ants": 25,
+        "time_mmas_sec": 0.12987543333050175,
+        "time_mmas_std": 0.0007463272758241913,
+        "time_mmas_cl_sec": 0.2099760333270145,
+        "time_mmas_cl_std": 0.014215724616338419,
+        "theoretical_bytes": 108880,
+        "buffer_bytes": 108880,
+        "tracemalloc_peak_bytes": 178176,
+        "time_per_n2_mmas": 2.02930364578909e-05,
+        "time_per_n2_mmas_cl": 3.2808755207346015e-05,
+        "bytes_per_n2": 17.0125
+      },
+      {
+        "n": 100,
+        "iterations": 25,
+        "n_ants": 25,
+        "time_mmas_sec": 0.1815307666644609,
+        "time_mmas_std": 0.001227723060740035,
+        "time_mmas_cl_sec": 0.26537826666996506,
+        "time_mmas_cl_std": 0.0035295090047756435,
+        "theoretical_bytes": 168100,
+        "buffer_bytes": 168100,
+        "tracemalloc_peak_bytes": 269556,
+        "time_per_n2_mmas": 1.815307666644609e-05,
+        "time_per_n2_mmas_cl": 2.6537826666996507e-05,
+        "bytes_per_n2": 16.81
+      },
+      {
+        "n": 150,
+        "iterations": 25,
+        "n_ants": 25,
+        "time_mmas_sec": 0.32709006666361046,
+        "time_mmas_std": 0.002671966566509195,
+        "time_mmas_cl_sec": 0.37845333332855563,
+        "time_mmas_cl_std": 0.03245299061874419,
+        "theoretical_bytes": 372150,
+        "buffer_bytes": 372150,
+        "tracemalloc_peak_bytes": 582006,
+        "time_per_n2_mmas": 1.4537336296160465e-05,
+        "time_per_n2_mmas_cl": 1.6820148147935805e-05,
+        "bytes_per_n2": 16.54
+      },
+      {
+        "n": 200,
+        "iterations": 25,
+        "n_ants": 25,
+        "time_mmas_sec": 0.5100300999959776,
+        "time_mmas_std": 0.002302305741191776,
+        "time_mmas_cl_sec": 0.503296000000167,
+        "time_mmas_cl_std": 0.010554543206178518,
+        "theoretical_bytes": 656200,
+        "buffer_bytes": 656200,
+        "tracemalloc_peak_bytes": 1014456,
+        "time_per_n2_mmas": 1.275075249989944e-05,
+        "time_per_n2_mmas_cl": 1.2582400000004176e-05,
+        "bytes_per_n2": 16.405
+      }
+    ],
+    "quadratic_fit": {
+      "time_mmas_sec": {
+        "coef_c": 1.3624795428150975e-05,
+        "r2": 0.9514588658619664
+      },
+      "time_mmas_cl_sec": {
+        "coef_c": 1.572214312961033e-05,
+        "r2": -1.2467471638411536
+      }
+    },
+    "config": {
+      "iterations": 25,
+      "n_ants": 25,
+      "runs": 3
+    }
+  },
+  "charts": {
+    "convergence": "results/convergence_berlin52.png",
+    "route": "results/route_berlin52.png",
+    "pheromone": "results/pheromone_heatmap.png",
+    "sensitivity": "results/hyperparams_sensitivity.png",
+    "scaling": "results/scaling_complexity.png"
+  }
+}
